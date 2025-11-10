@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все товары</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 0;
+            margin-top: 30px;
+        }
+
+        li {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        li:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+        }
+
+        p {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .price {
+            color: #0d6efd;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .status-new {
+            color: green;
+            font-weight: 600;
+        }
+
+        .status-used {
+            color: #c0392b;
+            font-weight: 600;
+        }
+
+        .no-image {
+            font-style: italic;
+            color: #999;
+            text-align: center;
+            background-color: #fafafa;
+            border-radius: 6px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Все товары</h1>
+
+<ul>
+{% for i in products %}
+    <li>
+        <p><strong>Название:</strong> <a href="{% url 'product_detail' i.pk %}">{{ i.product_name }}</a></p>
+        <p class="price">Стоимость: {{ i.price }} сом</p>
+
+        {% if i.product_type %}
+            <p class="status-new">Состояние: Новый</p>
+        {% else %}
+            <p class="status-used">Состояние: Б/У</p>
+        {% endif %}
+
+        {% if i.image %}
+            <img src="{{ i.image.url }}" alt="{{ i.product_name }}">
+        {% else %}
+            <p class="no-image">Нет изображения</p>
+        {% endif %}
+
+        <p><small>Создано: {{ i.created_date}}</small></p>
+    </li>
+{% endfor %}
+</ul>
+
+
+<style>
+.beautiful-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #4CAF50, #2E8B57);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.beautiful-btn:hover {
+  background: linear-gradient(135deg, #5CD85C, #3CB371);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.beautiful-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+</style>
+
+<a href="{% url 'product_create' %}" class="beautiful-btn">Добавить объявление</a>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<p>Название: {{ product.product_name }}</p>
+<p>Цена: {{ product.price }}сом</p>
+
+{% if product.image %}
+<img src="{{ product.image.url }}">
+{% else %}
+<p>Нету изображения</p>
+{% endif %}
+
+<p>Контакты: {{ product.phone_number }}</p>
+{% if product.product_type %}
+<p>Состояние: Новый</p>
+{% else %}
+<p>Состояние: Б/У</p>
+{% endif %}
+
+<p>Описания {{ product.description }}</p>
+<p>Создано: {{ product.created_date }}</p>
+
+<button><a href="{% url 'product_update' product.pk %}">Изменить</a></button>
+<button><a href="{% url 'product_delete' product.pk %}">Удалить</a></button>
+

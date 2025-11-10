@@ -1,0 +1,109 @@
+<style>
+/* Контейнер формы */
+.form-container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 30px 40px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Заголовок */
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Поля формы */
+form p {
+  margin-bottom: 15px;
+}
+
+form label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+form input[type="text"],
+form input[type="file"],
+form input[type="number"],
+form textarea,
+form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+  border-color: #4CAF50;
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.3);
+  outline: none;
+}
+
+/* Кнопки */
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+/* Кнопка "Добавить" */
+.btn-submit {
+  background: linear-gradient(135deg, #4CAF50, #2E8B57);
+  color: white;
+  margin-right: 10px;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #5CD85C, #3CB371);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Кнопка "Назад" */
+.btn-back {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.btn-back:hover {
+  background: #d6d6d6;
+  transform: translateY(-2px);
+}
+
+/* Центровка кнопок */
+.form-buttons {
+  text-align: center;
+  margin-top: 20px;
+}
+</style>
+
+<div class="form-container">
+  <h2>Добавить объявление</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <div class="form-buttons">
+      <button type="submit" class="btn btn-submit">Добавить</button>
+      <a href="{% url 'product_list' %}" class="btn btn-back">Назад</a>
+    </div>
+  </form>
+</div>
+

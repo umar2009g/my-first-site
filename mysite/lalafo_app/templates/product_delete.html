@@ -1,0 +1,9 @@
+<form method="post">
+    <h1>А вы точно хотите удалить?</h1>
+
+    {% csrf_token %}
+
+    <button TYPE="submit">Да</button>
+
+</form>
+    <button><a href="{% url 'product_list' %}">Нет</a></button>
